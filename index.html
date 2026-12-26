@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olivos y viñas</title>
+<meta name="description" content="Una familia recupera en Granada sus olivos y sus bancales, y prepara una viña. Recorre la tierra y sigue el trabajo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%235f7340' d='M2 2h4v1h1v3H6v1H2V6H1V3h1z'/%3E%3Cpath fill='%23a63d26' d='M4 0h1v2H4z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="play" aria-labelledby="site-title">
+    <h1 id="site-title" class="visually-hidden">Olivos y viñas</h1>
+    <div id="game" tabindex="0" role="application" aria-label="Juego: recorre la tierra. Flechas para moverte, espacio para actuar. Las mismas historias están en el diario, más abajo.">
+      <canvas id="screen" width="256" height="224"></canvas>
+    </div>
+    <p id="spoken" class="visually-hidden" aria-live="polite"></p>
+
+    <div class="pad" aria-hidden="true">
+      <div class="cross">
+        <button tabindex="-1" data-key="up"></button>
+        <button tabindex="-1" data-key="left"></button>
+        <button tabindex="-1" data-key="right"></button>
+        <button tabindex="-1" data-key="down"></button>
+      </div>
+      <button tabindex="-1" class="act" data-key="act">A</button>
+    </div>
+
+    <div class="bar">
+      <p class="keys"><kbd>Flechas</kbd> moverse <kbd>Espacio</kbd> actuar</p>
+      <div>
+        <button id="sound" type="button">Sonido: sí</button>
+        <button id="restart" type="button">Empezar de nuevo</button>
+        <a href="#diary">Leer el diario</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="diary" class="diary" aria-labelledby="diary-title">
+    <header>
+      <h2 id="diary-title">El diario</h2>
+      <p>El juego dibuja una tierra de verdad, en Granada, al pie de Sierra Nevada. Esto es lo que está pasando allí.</p>
+    </header>
+    <div id="entries"></div>
+    <noscript><p>El juego y el diario necesitan JavaScript para cargarse.</p></noscript>
+  </section>
+</main>
+
+<dialog id="card" aria-labelledby="card-title">
+  <p id="card-status" class="status"></p>
+  <h2 id="card-title"></h2>
+  <div id="card-entries"></div>
+  <button id="card-close" type="button">Volver a la tierra</button>
+</dialog>
+
+<script src="content.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

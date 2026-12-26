@@ -1,0 +1,113 @@
+:root {
+  --night: #1b2230;
+  --night-soft: #9fabc2;
+  --snow: #f1f5f8;
+  --ink: #20261c;
+  --ink-soft: #566050;
+  --almagra: #a63d26;
+  --olive: #5f7340;
+  --line: #cbd5d2;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--snow);
+  color: var(--ink);
+  font: 1.0625rem/1.6 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+h1, h2, h3, p { margin: 0; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+:focus-visible { outline: 3px solid #e8a33d; outline-offset: 3px; }
+
+/* Game */
+.play {
+  min-height: 100svh;
+  background: var(--night);
+  color: var(--snow);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 16px; padding: 16px 0;
+}
+#game { line-height: 0; }
+#screen { image-rendering: pixelated; touch-action: none; }
+.bar {
+  width: 100%; max-width: 800px; padding: 0 16px;
+  display: flex; flex-wrap: wrap; gap: 8px 24px;
+  align-items: center; justify-content: space-between;
+  font-size: .9375rem;
+}
+.bar > div { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.keys { color: var(--night-soft); }
+kbd {
+  font: inherit; color: var(--snow);
+  border: 1px solid #4c5878; padding: 1px 8px; margin-left: 8px;
+}
+kbd:first-child { margin-left: 0; }
+.bar button, .bar a {
+  background: none; border: 0; padding: 8px 0; cursor: pointer;
+  font: inherit; color: var(--snow);
+  text-decoration: underline; text-decoration-color: #6b7a9c; text-underline-offset: 4px;
+}
+.bar button:hover, .bar a:hover { text-decoration-color: currentColor; }
+
+.pad { display: none; }
+@media (pointer: coarse) {
+  .keys { display: none; }
+  .pad {
+    display: flex; justify-content: space-between; align-items: center;
+    width: 100%; max-width: 480px; padding: 0 24px;
+    user-select: none; -webkit-user-select: none;
+  }
+  .pad button { border: 0; touch-action: none; -webkit-tap-highlight-color: transparent; }
+  .cross { display: grid; grid-template: repeat(3, 52px) / repeat(3, 52px); }
+  .cross button { background: #3a4560; }
+  .cross button.on { background: #6b7a9c; }
+  .cross [data-key=up] { grid-area: 1 / 2; }
+  .cross [data-key=left] { grid-area: 2 / 1; }
+  .cross [data-key=right] { grid-area: 2 / 3; }
+  .cross [data-key=down] { grid-area: 3 / 2; }
+  .pad .act {
+    width: 84px; height: 84px; border-radius: 50%;
+    background: var(--almagra); color: #fff; font: 700 1.5rem/1 inherit; font-size: 1.5rem;
+  }
+  .pad .act.on { background: #c9583e; }
+}
+
+/* Diary */
+.diary { max-width: 960px; margin: 0 auto; padding: 88px 24px 112px; }
+.diary header { max-width: 34em; margin-bottom: 64px; }
+h2 { font-size: 2.25rem; line-height: 1.15; font-weight: 700; letter-spacing: -.015em; text-wrap: balance; }
+.diary header p { margin-top: 12px; font-size: 1.1875rem; color: var(--ink-soft); }
+.entry { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; align-items: center; }
+.entry + .entry { margin-top: 56px; }
+.entry img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.entry img.drawn { image-rendering: pixelated; }
+.entry h3 { font-size: 1.375rem; line-height: 1.25; text-wrap: balance; }
+.entry .text { margin-top: 8px; max-width: 34em; }
+.meta { font-size: .9375rem; color: var(--ink-soft); margin-bottom: 4px; }
+@media (max-width: 640px) {
+  .entry { grid-template-columns: 1fr; }
+  .diary { padding-top: 56px; }
+}
+
+/* Story card */
+dialog {
+  width: min(560px, calc(100vw - 32px)); max-height: calc(100svh - 32px);
+  border: 0; padding: 28px; background: var(--snow); color: var(--ink);
+}
+dialog::backdrop { background: rgb(16 20 30 / .75); }
+dialog h2 { font-size: 1.75rem; }
+.status { color: var(--almagra); font-weight: 600; }
+dialog .entry { grid-template-columns: 1fr; margin-top: 24px; }
+dialog .entry + .entry { margin-top: 32px; }
+dialog .meta { display: none; }
+#card-close {
+  margin-top: 28px; padding: 12px 20px; border: 0; cursor: pointer;
+  background: var(--olive); color: #fff; font: inherit; font-weight: 600;
+}
+#card-close:hover { background: #4d5f33; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
