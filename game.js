@@ -315,7 +315,7 @@ function finish(text, place) {
 }
 
 function act() {
-  if (mode === "title") { mode = "play"; SFX.lift(); say("Esta era tierra de olivos. Algunos siguen aquí. Date un paseo y pulsa A o espacio junto a lo que te llame la atención."); return; }
+  if (mode === "title") { mode = "play"; SFX.lift(); say("Esta tierra fue de mi abuela y después de mi madre. Ahora quiero devolverle la vida, en su memoria. Date un paseo y pulsa A o espacio junto a lo que te llame la atención."); return; }
   if (talk) return advanceTalk();
   if (slide) return;
   const [dx, dy] = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[hero.dir];
